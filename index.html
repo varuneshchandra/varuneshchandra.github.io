@@ -4,74 +4,177 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Varunesh Chandra — Atmospheric and Climate Scientist at the University of Washington and NOAA Pacific Marine Environmental Laboratory.">
-<title>Varunesh Chandra | Climate Scientist</title>
+<meta name="description" content="Varunesh Chandra — Atmospheric and Climate Scientist at the University of Washington and NOAA PMEL.">
+<title>Varunesh Chandra | Atmospheric & Climate Scientist</title>
 
 <style>
+:root{
+ --ink:#181b20;
+ --blue:#17669a;
+ --muted:#637080;
+ --red:#c62828;
+}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:#fff;color:#171717;font-family:Arial,Helvetica,sans-serif;line-height:1.65}
-a{color:#17669a}
-a:hover{text-decoration:underline}
-.site-header{position:absolute;right:0;top:0;z-index:20;padding:12px 24px}
-.menu-button{font-size:35px;border:0;background:transparent;color:#555;cursor:pointer}
-.menu{display:none;position:absolute;right:20px;top:62px;width:230px;background:#fff;padding:12px;border-radius:8px;box-shadow:0 6px 28px #0003;max-height:80vh;overflow:auto}
+body{
+ margin:0;background:#fff;color:var(--ink);
+ font-family:Arial,Helvetica,sans-serif;
+ line-height:1.65;
+}
+a{color:var(--blue);text-underline-offset:3px}
+a:hover{color:#0b426a}
+header{
+ position:absolute;top:0;right:0;z-index:20;
+ padding:15px 25px;
+}
+.menu-button{
+ border:0;background:transparent;
+ color:#555;font-size:36px;cursor:pointer;
+}
+.menu{
+ display:none;position:absolute;right:20px;top:65px;
+ width:225px;padding:12px;background:white;
+ border-radius:9px;box-shadow:0 6px 30px #0003;
+}
 .menu.open{display:block}
-.menu a{display:block;color:#222;text-decoration:none;padding:9px 13px}
-.menu a:hover{background:#f0f3f7}
-
-.home{min-height:100vh;display:grid;grid-template-columns:42% 58%;align-items:center}
+.menu a{
+ display:block;text-decoration:none;color:#222;
+ padding:9px 12px;
+}
+.menu a:hover{background:#f2f5f8}
+.home{
+ min-height:100vh;
+ display:grid;grid-template-columns:42% 58%;
+ align-items:center;
+}
 .globe-side{padding:24px}
-.globe-panel{position:relative;width:100%;aspect-ratio:1;background:#02030a;border-radius:12px;overflow:hidden}
-#globe{width:100%;height:100%;display:block;cursor:grab;touch-action:none}
-.globe-note{position:absolute;bottom:8px;left:10px;right:10px;color:#dce5f2;text-align:center;font-size:11px;background:#02030a99;padding:6px;pointer-events:none}
-.globe-controls{display:flex;gap:10px;justify-content:center;margin-top:12px}
-.globe-controls button{background:white;border:1px solid #ccc;border-radius:5px;padding:8px 15px;cursor:pointer}
-
+.globe-panel{
+ position:relative;width:100%;aspect-ratio:1;
+ background:#02030a;border-radius:12px;overflow:hidden;
+}
+#globe{
+ width:100%;height:100%;display:block;
+ touch-action:none;cursor:grab;
+}
+.globe-note{
+ position:absolute;bottom:8px;left:10px;right:10px;
+ text-align:center;font-size:11px;color:#dce6f2;
+ background:#02030aaa;padding:6px;
+ pointer-events:none;
+}
+.globe-controls{
+ display:flex;justify-content:center;gap:10px;
+ margin-top:12px;
+}
+.globe-controls button{
+ background:white;border:1px solid #ccc;
+ padding:8px 14px;border-radius:6px;cursor:pointer;
+}
 .profile-side{text-align:center;padding:65px 40px 35px}
-.profile-side h1{font-size:clamp(40px,5vw,76px);font-weight:400;line-height:1.12;margin:0 0 20px}
-.profile-side h2{font-size:clamp(21px,2.3vw,31px);font-weight:400;margin:10px 0}
-.profile-side p{font-size:clamp(16px,1.4vw,20px);margin:8px 0}
-.profile-photo{display:block;width:min(350px,85%);height:350px;object-fit:cover;object-position:center 43%;margin:24px auto 16px}
-.profile-description{max-width:680px;margin:18px auto!important;font-size:16px!important}
-.profile-links{display:flex;justify-content:center;flex-wrap:wrap;gap:18px;margin-top:20px}
-.profile-links a{text-decoration:none;color:#222;font-size:15px}
-
+.profile-side h1{
+ font-size:clamp(42px,5vw,76px);
+ font-weight:400;line-height:1.12;margin:0 0 22px;
+}
+.profile-side h2{
+ font-size:clamp(21px,2.2vw,31px);
+ font-weight:400;margin:10px 0;
+}
+.profile-side p{
+ font-size:clamp(16px,1.4vw,20px);
+ margin:9px 0;
+}
+.profile-side .affiliation{
+ color:#20242a;text-decoration:none;
+}
+.profile-photo{
+ display:block;width:min(350px,85%);height:350px;
+ object-fit:cover;object-position:center 43%;
+ margin:25px auto 18px;
+}
+.profile-description{
+ max-width:670px;margin:20px auto!important;
+ font-size:16px!important;
+}
+.profile-links{
+ display:flex;flex-wrap:wrap;justify-content:center;
+ gap:20px;margin-top:20px;
+}
+.profile-links a{color:#222;text-decoration:none}
+.profile-links a:hover{text-decoration:underline}
 main{max-width:1100px;margin:auto}
-section{padding:65px 25px;border-bottom:1px solid #e4e7eb}
-section h2{font-size:32px;font-weight:400;margin:0 0 25px}
-section h3{font-size:21px}
+section{
+ padding:60px 25px;
+ border-bottom:1px solid #e5e8ed;
+}
+section h2{
+ font-size:32px;font-weight:400;
+ margin:0 0 24px;
+}
+section h3{font-size:20px}
 section p{font-size:16px}
-.research-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-.research-card{background:#f7f9fc;border-radius:8px;padding:24px}
-.research-card h3{margin-top:0}
-.publication{padding:18px 0;border-bottom:1px solid #e3e3e3}
-.publication p{margin:7px 0}
-.meta{color:#606b78;font-size:14px}
+.research-grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:20px;
+}
+.research-card{
+ background:#f7f9fc;border-radius:8px;
+ padding:24px;
+}
+.research-card h3{margin:0 0 10px}
+.research-card p{margin:0}
 .entry{margin:22px 0}
 .entry h3{margin:0 0 5px}
 .entry p{margin:4px 0}
-.compact-list{padding-left:22px}
-.compact-list li{margin:10px 0}
-.section-intro{color:#55616d}
-footer{text-align:center;padding:30px;background:#f7f9fc;font-size:14px}
-
+.publication{
+ padding:20px 0;
+ border-bottom:1px solid #e6e6e6;
+}
+.publication h3{
+ font-size:17px;font-weight:600;
+ line-height:1.5;margin:0 0 7px;
+}
+.publication p{margin:5px 0}
+.pub-meta{color:var(--muted);font-size:14px!important}
+.highlight{
+ color:var(--red);font-weight:700;
+ font-size:14px;
+}
+.highlight a{color:var(--red)}
+.highlight a:hover{color:#8f1010}
+.model-links{
+ display:flex;gap:12px;flex-wrap:wrap;
+ margin-top:15px;
+}
+.model-links a{
+ padding:10px 16px;
+ background:#eef4f9;
+ border:1px solid #d6e4ef;
+ border-radius:7px;text-decoration:none;
+ font-weight:600;
+}
+.model-links a:hover{background:#dcebf5}
+footer{
+ text-align:center;background:#f7f9fc;
+ padding:28px;font-size:14px;
+}
 @media(max-width:850px){
-.home{display:flex;flex-direction:column}
-.globe-side{width:100%;padding:75px 12px 10px}
-.globe-panel{max-width:600px;margin:auto}
-.profile-side{padding:25px 20px 40px}
-.profile-side h1{font-size:43px}
-.profile-photo{width:min(300px,85%);height:300px}
-.research-grid{grid-template-columns:1fr}
-section{padding:45px 20px}
+ .home{display:flex;flex-direction:column}
+ .globe-side{width:100%;padding:75px 12px 10px}
+ .globe-panel{max-width:600px;margin:auto}
+ .profile-side{padding:25px 20px 40px}
+ .profile-side h1{font-size:43px}
+ .profile-photo{width:min(300px,85%);height:300px}
+ .research-grid{grid-template-columns:1fr}
+ section{padding:45px 20px}
 }
 </style>
 </head>
 
 <body>
-<header class="site-header">
-<button class="menu-button" id="menuButton" aria-label="Open navigation" aria-expanded="false">☰</button>
+<header>
+<button class="menu-button" id="menuButton"
+aria-label="Open navigation" aria-expanded="false">☰</button>
 <nav class="menu" id="siteMenu">
 <a href="#home">Home</a>
 <a href="#about">About</a>
@@ -80,9 +183,7 @@ section{padding:45px 20px}
 <a href="#experience">Experience</a>
 <a href="#publications">Publications</a>
 <a href="#assessments">Assessments</a>
-<a href="#awards">Honors & Awards</a>
-<a href="#presentations">Presentations</a>
-<a href="#service">Professional Service</a>
+<a href="#models">Climate Modeling</a>
 <a href="#cv">CV</a>
 <a href="#contact">Contact</a>
 </nav>
@@ -91,9 +192,11 @@ section{padding:45px 20px}
 <div class="home" id="home">
 <div class="globe-side">
 <div class="globe-panel" id="globePanel">
-<canvas id="globe" aria-label="Interactive Northern Hemisphere atmospheric circulation visualization"></canvas>
+<canvas id="globe"
+aria-label="Interactive Northern Hemisphere atmospheric circulation"></canvas>
 <div class="globe-note">
-Illustrative atmospheric circulation · Synthetic winds, not ERA5 observations · Drag to rotate
+Illustrative atmospheric circulation · Synthetic winds,
+not ERA5 observations · Drag to rotate
 </div>
 </div>
 <div class="globe-controls">
@@ -106,8 +209,15 @@ Illustrative atmospheric circulation · Synthetic winds, not ERA5 observations �
 <h1>Varunesh Chandra</h1>
 <h2>Atmospheric &amp; Climate Scientist</h2>
 <p>Postdoctoral Scholar</p>
-<p>University of Washington</p>
-<p>NOAA Pacific Marine Environmental Laboratory</p>
+<p>
+<a class="affiliation" href="https://www.washington.edu/"
+target="_blank" rel="noopener">University of Washington</a>
+</p>
+<p>
+<a class="affiliation" href="https://www.pmel.noaa.gov/"
+target="_blank" rel="noopener">
+NOAA Pacific Marine Environmental Laboratory</a>
+</p>
 <p>Seattle, Washington, USA</p>
 
 <img src="profile.webp" class="profile-photo"
@@ -121,9 +231,10 @@ polar vortex dynamics, and extreme weather.
 </p>
 
 <div class="profile-links">
-<a href="https://github.com/varuneshchandra" target="_blank" rel="noopener">GitHub</a>
-<a href="#publications">Publications</a>
+<a href="https://github.com/varuneshchandra"
+target="_blank" rel="noopener">GitHub</a>
 <a href="#research">Research</a>
+<a href="#publications">Publications</a>
 <a href="mailto:varunesh@uw.edu">Email</a>
 </div>
 </div>
@@ -134,62 +245,87 @@ polar vortex dynamics, and extreme weather.
 <section id="about">
 <h2>About Me</h2>
 <p>
-I am a Postdoctoral Scholar at the University of Washington,
-affiliated with the Cooperative Institute for Climate, Ocean,
-and Ecosystem Studies (CICOES) and NOAA's Pacific Marine
-Environmental Laboratory in Seattle.
+I am a Postdoctoral Scholar at the
+<a href="https://www.washington.edu/" target="_blank"
+rel="noopener">University of Washington</a>,
+affiliated with the
+<a href="https://cicoes.uw.edu/" target="_blank"
+rel="noopener">Cooperative Institute for Climate, Ocean,
+and Ecosystem Studies (CICOES)</a> and
+<a href="https://www.pmel.noaa.gov/" target="_blank"
+rel="noopener">NOAA's Pacific Marine Environmental Laboratory</a>
+in Seattle.
 </p>
+
 <p>
-My research focuses on understanding the physical mechanisms
-connecting polar climate variability with midlatitude and
-tropical atmospheric circulation. I investigate atmospheric
-blocking, stratosphere–troposphere coupling, planetary wave
-dynamics, cold-air outbreaks, and interactions between sea ice,
-ocean variability, and regional climate.
+My research investigates how polar atmospheric and oceanic
+processes influence midlatitude and tropical circulation,
+regional climate variability, and extreme weather.
+I am particularly interested in atmospheric blocking,
+stratosphere–troposphere coupling, planetary wave dynamics,
+cold-air outbreaks, and the climatic impacts of polar sea ice
+variability.
 </p>
+
 <p>
-I combine atmospheric reanalysis, observational datasets,
-coupled climate-model experiments, large ensembles, and
-subseasonal forecasts to study climate dynamics and predictability.
+I use observational and reanalysis datasets, coupled climate
+models, large-ensemble experiments, and subseasonal forecasts
+to investigate the physical mechanisms governing climate
+variability and predictability.
 </p>
 </section>
 
 <section id="research">
 <h2>Research Interests</h2>
-<p class="section-intro">
-Climate variability and predictability, atmospheric dynamics,
-and high-latitude influences on global weather and climate.
-</p>
 
 <div class="research-grid">
 <div class="research-card">
-<h3>Polar Vortex & Planetary Waves</h3>
-<p>Lower-stratospheric polar vortex geometry, planetary wave phase, stratosphere–troposphere coupling, and subseasonal predictability.</p>
+<h3>Polar Vortex Dynamics</h3>
+<p>
+Planetary wave structure, lower-stratospheric polar vortex
+geometry, stratosphere–troposphere coupling, and winter
+weather predictability.
+</p>
 </div>
 
 <div class="research-card">
-<h3>Atmospheric Blocking & Extremes</h3>
-<p>Alaskan and Greenland blocking, atmospheric circulation anomalies, and North American winter cold-air outbreaks.</p>
+<h3>Atmospheric Blocking</h3>
+<p>
+Alaskan and Greenland blocking, large-scale circulation
+anomalies, and North American cold-air outbreaks.
+</p>
 </div>
 
 <div class="research-card">
 <h3>Polar–Tropical Teleconnections</h3>
-<p>Arctic and Antarctic sea ice variability, Indian monsoons, western disturbances, and tropical circulation responses.</p>
+<p>
+Arctic and Antarctic sea ice variability, Indian monsoons,
+western disturbances, and tropical atmospheric responses.
+</p>
 </div>
 
 <div class="research-card">
 <h3>Ocean–Atmosphere Interactions</h3>
-<p>ENSO, Pacific decadal variability, sea surface temperature anomalies, and atmosphere–ocean–sea ice coupling.</p>
+<p>
+ENSO, Pacific decadal variability, sea surface temperatures,
+and atmosphere–ocean–sea ice interactions.
+</p>
 </div>
 
 <div class="research-card">
-<h3>Climate Modeling & Ensembles</h3>
-<p>Coupled climate models, reanalysis, controlled sensitivity experiments, large ensembles, and data-driven prediction.</p>
+<h3>Climate Modeling & Predictability</h3>
+<p>
+Coupled climate models, reanalysis, large ensembles,
+subseasonal forecasts, and data-driven climate prediction.
+</p>
 </div>
 
 <div class="research-card">
-<h3>Climate Extremes & Hydroclimate</h3>
-<p>Arctic amplification, persistent circulation patterns, extreme winter weather, and regional hydroclimate variability.</p>
+<h3>Climate Extremes</h3>
+<p>
+Arctic amplification, persistent circulation patterns,
+extreme winter weather, and hydroclimate variability.
+</p>
 </div>
 </div>
 </section>
@@ -199,25 +335,46 @@ and high-latitude influences on global weather and climate.
 
 <div class="entry">
 <h3>Ph.D. in Atmospheric and Oceanic Sciences</h3>
-<p>Indian Institute of Technology Delhi, India</p>
-<p><strong>Thesis:</strong> Impact of Polar Sea Ice Melt on Indian Summer and Winter Monsoons</p>
-<p><strong>Advisor:</strong> Prof. Sandeep Sukumaran</p>
+<p>
+<a href="https://home.iitd.ac.in/"
+target="_blank" rel="noopener">
+Indian Institute of Technology Delhi</a>, India
+</p>
+<p><strong>Thesis:</strong>
+Impact of Polar Sea Ice Melt on Indian Summer and Winter Monsoons
+</p>
 </div>
 
 <div class="entry">
 <h3>M.Tech. in Earth System Science</h3>
-<p>University of Allahabad, India</p>
-<p><strong>Thesis:</strong> Rainfall Trend Analysis over India in the Context of Climate Change</p>
-<p><strong>Advisor:</strong> Prof. Suneet Dwivedi</p>
+<p>
+<a href="https://www.allduniv.ac.in/"
+target="_blank" rel="noopener">
+University of Allahabad</a>, India
+</p>
+<p><strong>Thesis:</strong>
+Rainfall Trend Analysis over India in the Context of Climate Change
+</p>
 </div>
 
 <div class="entry">
 <h3>B.Tech. in Computer Science</h3>
-<p>Uttar Pradesh Technical University, India</p>
+<p>
+<a href="https://aktu.ac.in/"
+target="_blank" rel="noopener">
+Uttar Pradesh Technical University</a>, India
+</p>
 </div>
 
+<div class="entry">
 <h3>Professional Training</h3>
-<p>Short-Term Course in Climate Modeling — University of Cambridge, UK</p>
+<p>
+Short-Term Course in Climate Modeling —
+<a href="https://www.cam.ac.uk/"
+target="_blank" rel="noopener">
+University of Cambridge</a>, UK
+</p>
+</div>
 </section>
 
 <section id="experience">
@@ -225,31 +382,51 @@ and high-latitude influences on global weather and climate.
 
 <div class="entry">
 <h3>Postdoctoral Scholar</h3>
-<p>University of Washington (CICOES) / NOAA Pacific Marine Environmental Laboratory</p>
-<p class="meta">Seattle, USA · June 2024–Present</p>
-<p>Research mentors: Dr. James E. Overland, Dr. Muyin Wang, and Prof. Qiang Fu.</p>
+<p>
+<a href="https://cicoes.uw.edu/"
+target="_blank" rel="noopener">University of Washington (CICOES)</a>
+/
+<a href="https://www.pmel.noaa.gov/"
+target="_blank" rel="noopener">NOAA PMEL</a>
+</p>
+<p>Seattle, Washington, USA</p>
 </div>
 
 <div class="entry">
 <h3>Research Associate</h3>
-<p>Indian Institute of Technology Delhi</p>
-<p>Machine learning research project under Prof. Krishna AchutaRao.</p>
+<p>
+<a href="https://home.iitd.ac.in/"
+target="_blank" rel="noopener">
+Indian Institute of Technology Delhi</a>
+</p>
+<p>Machine learning and climate research.</p>
 </div>
 
 <div class="entry">
 <h3>Doctoral Researcher</h3>
-<p>Centre for Atmospheric Sciences, Indian Institute of Technology Delhi</p>
+<p>
+Centre for Atmospheric Sciences,
+<a href="https://home.iitd.ac.in/"
+target="_blank" rel="noopener">IIT Delhi</a>
+</p>
 </div>
 
 <div class="entry">
 <h3>Senior Research Fellow / Junior Research Fellow</h3>
-<p>University of Allahabad</p>
+<p>
+<a href="https://www.allduniv.ac.in/"
+target="_blank" rel="noopener">
+University of Allahabad</a>
+</p>
 </div>
 
 <div class="entry">
 <h3>Project Engineer</h3>
-<p>Indian Institute of Technology Kanpur</p>
-<p>Project led by Prof. Sachchida Nand Tripathi.</p>
+<p>
+<a href="https://www.iitk.ac.in/"
+target="_blank" rel="noopener">
+Indian Institute of Technology Kanpur</a>
+</p>
 </div>
 </section>
 
@@ -257,97 +434,154 @@ and high-latitude influences on global weather and climate.
 <h2>Peer-Reviewed Publications</h2>
 
 <div class="publication">
-<strong>1. Review of Arctic–Midlatitude Weather Linkages: Regionality and Intermittency.</strong>
+<h3>
+1. Review of Arctic–Midlatitude Weather Linkages:
+Regionality and Intermittency.
+</h3>
 <p>Overland, J. E., Chandra, V., and Wang, M. (2026).</p>
 <p><em>Atmosphere</em>, 17(12), 1196.
-<a href="https://doi.org/10.3390/atmos17121196" target="_blank" rel="noopener">DOI</a></p>
+<a href="https://doi.org/10.3390/atmos17121196"
+target="_blank" rel="noopener">Read paper</a></p>
 </div>
 
 <div class="publication">
-<strong>2. Temporal-spatial evolution of North American cold air outbreaks and associated atmospheric circulation.</strong>
+<h3>
+2. Temporal-spatial evolution of North American cold air
+outbreaks and associated atmospheric circulation.
+</h3>
 <p>Overland, J. E., Chandra, V., and Wang, M. (2026).</p>
 <p><em>npj Climate and Atmospheric Science</em>.
-<a href="https://doi.org/10.1038/s41612-026-01594-3" target="_blank" rel="noopener">DOI</a></p>
+<a href="https://doi.org/10.1038/s41612-026-01594-3"
+target="_blank" rel="noopener">Read paper</a></p>
 </div>
 
 <div class="publication">
-<strong>3. Regional structure of the polar vortex via planetary wave phase diagnostics and its link to cold air outbreaks.</strong>
+<h3>
+3. Regional structure of the polar vortex via planetary
+wave phase diagnostics and its link to cold air outbreaks.
+</h3>
 <p>Chandra, V., Wang, M., and Overland, J. E. (2026).</p>
 <p><em>npj Climate and Atmospheric Science</em>, 9, 152.
-<a href="https://doi.org/10.1038/s41612-026-01418-4" target="_blank" rel="noopener">DOI</a></p>
+<a href="https://doi.org/10.1038/s41612-026-01418-4"
+target="_blank" rel="noopener">Read paper</a></p>
 </div>
 
 <div class="publication">
-<strong>4. Alaskan ridge blocking and associated winter cold conditions over North America.</strong>
+<h3>
+4. Alaskan ridge blocking and associated winter cold
+conditions over North America.
+</h3>
 <p>Chandra, V., Overland, J. E., and Wang, M. (2026).</p>
 <p><em>International Journal of Climatology</em>, 46(8), e70374.
-<a href="https://doi.org/10.1002/joc.70374" target="_blank" rel="noopener">DOI</a></p>
+<a href="https://doi.org/10.1002/joc.70374"
+target="_blank" rel="noopener">Read paper</a></p>
 </div>
 
 <div class="publication">
-<strong>5. Wildfires as emerging dominant Arctic and subarctic extremes.</strong>
+<h3>
+5. Wildfires as emerging dominant Arctic and
+subarctic extremes.
+</h3>
 <p>Overland, J. E., Chandra, V., and Wang, M. (2026).</p>
 <p><em>Climate</em>, 14(3), 65.
-<a href="https://doi.org/10.3390/cli14030065" target="_blank" rel="noopener">DOI</a></p>
-<p class="meta">Highlighted by NOAA Research.</p>
+<a href="https://doi.org/10.3390/cli14030065"
+target="_blank" rel="noopener">Read paper</a></p>
+<p class="highlight">
+Highlighted by NOAA Research —
+<a href="https://pmel.noaa.gov/public/pmel/publications-search/search_abstract.php?fmContributionNum=5840"
+target="_blank" rel="noopener">NOAA PMEL publication record</a>
+</p>
 </div>
 
 <div class="publication">
-<strong>6. Weakening of western disturbances in response to polar sea-ice melt in climate-model simulations.</strong>
+<h3>
+6. Weakening of western disturbances in response
+to polar sea-ice melt in climate-model simulations.
+</h3>
 <p>Chandra, V., Sandeep, S., and Hunt, K. M. R. (2026).</p>
 <p><em>Atmospheric Science Letters</em>, 27(3), e70007.
-<a href="https://doi.org/10.1002/asl.70007" target="_blank" rel="noopener">DOI</a></p>
-<p class="meta">Highlighted by Nature India.</p>
+<a href="https://doi.org/10.1002/asl.70007"
+target="_blank" rel="noopener">Read paper</a></p>
+<p class="highlight">
+Highlighted by Nature India —
+<a href="https://www.nature.com/articles/d44151-026-00045-5"
+target="_blank" rel="noopener">
+Polar ice melt may dampen Himalayan winter storms</a>
+</p>
 </div>
 
 <div class="publication">
-<strong>7. A stretched polar vortex and North American and Eastern Asian cold-air events during January/February 2025.</strong>
-<p>Overland, J., Chandra, V., Kim, B.-M., Wang, M., Ku, H., and Hanna, E. (2025).</p>
+<h3>
+7. A stretched polar vortex and North American and
+Eastern Asian cold-air events during January/February 2025.
+</h3>
+<p>
+Overland, J., Chandra, V., Kim, B.-M., Wang, M.,
+Ku, H., and Hanna, E. (2025).
+</p>
 <p><em>PLOS Climate</em>, 4(8), e0000679.
-<a href="https://doi.org/10.1371/journal.pclm.0000679" target="_blank" rel="noopener">DOI</a></p>
+<a href="https://doi.org/10.1371/journal.pclm.0000679"
+target="_blank" rel="noopener">Read paper</a></p>
 </div>
 
 <div class="publication">
-<strong>8. Relative roles of the Arctic and Antarctic sea-ice melt on Indian summer monsoon.</strong>
+<h3>
+8. Relative roles of the Arctic and Antarctic
+sea-ice melt on Indian summer monsoon.
+</h3>
 <p>Chandra, V., and Sandeep, S. (2024).</p>
 <p><em>Climate Dynamics</em>, 62, 5373–5387.
-<a href="https://doi.org/10.1007/s00382-024-07167-5" target="_blank" rel="noopener">DOI</a></p>
-<p class="meta">Highlighted by Nature Climate Change and referenced at the Antarctic Treaty Consultative Meeting.</p>
+<a href="https://doi.org/10.1007/s00382-024-07167-5"
+target="_blank" rel="noopener">Read paper</a></p>
+<p class="highlight">
+Highlighted by Nature Climate Change —
+<a href="https://www.nature.com/articles/s41558-024-02012-3"
+target="_blank" rel="noopener">Remote effects of melting</a>
+</p>
 </div>
 
 <div class="publication">
-<strong>9. Comparing recent changes in the Arctic and the Third Pole: Linking science and policy.</strong>
-<p>Fernandes, M., Rasouli, K., Golubkin, P., et al., including Chandra, V. (2022).</p>
+<h3>
+9. Comparing recent changes in the Arctic and the
+Third Pole: Linking science and policy.
+</h3>
+<p>
+Fernandes, M., Rasouli, K., Golubkin, P., et al.,
+including Chandra, V. (2022).
+</p>
 <p><em>Polar Geography</em>, 45(3), 197–225.
-<a href="https://doi.org/10.1080/1088937X.2022.2105969" target="_blank" rel="noopener">DOI</a></p>
+<a href="https://doi.org/10.1080/1088937X.2022.2105969"
+target="_blank" rel="noopener">Read paper</a></p>
 </div>
 
 <div class="publication">
-<strong>10. Weakening of Indian summer monsoon synoptic activity in response to polar sea-ice melt induced by albedo reduction in a climate model.</strong>
-<p>Chandra, V., Sandeep, S., Suhas, E., and Subramanian, A. C. (2022).</p>
+<h3>
+10. Weakening of Indian summer monsoon synoptic activity
+in response to polar sea-ice melt induced by albedo
+reduction in a climate model.
+</h3>
+<p>
+Chandra, V., Sandeep, S., Suhas, E.,
+and Subramanian, A. C. (2022).
+</p>
 <p><em>Earth and Space Science</em>, 9(9), e2021EA002185.
-<a href="https://doi.org/10.1029/2021EA002185" target="_blank" rel="noopener">DOI</a></p>
+<a href="https://doi.org/10.1029/2021EA002185"
+target="_blank" rel="noopener">Read paper</a></p>
 </div>
 
 <div class="publication">
-<strong>11. Precipitation trend analysis over eastern region of India using CMIP5-based climatic models.</strong>
+<h3>
+11. Precipitation trend analysis over eastern region
+of India using CMIP5-based climatic models.
+</h3>
 <p>Kundu, A., Dwivedi, S., and Chandra, V. (2014).</p>
-<p><em>International Archives of the Photogrammetry, Remote Sensing and Spatial Information Sciences</em>, XL-8, 1437–1442.
-<a href="https://doi.org/10.5194/isprsarchives-XL-8-1437-2014" target="_blank" rel="noopener">DOI</a></p>
-</div>
-
-<h3>Manuscripts Under Revision</h3>
-<div class="publication">
-<strong>Greenland Blocking and Its Implications for North American Winter Weather: Insights from Potential Vorticity Gradient Diagnostics.</strong>
-<p>Chandra, V., Overland, J. E., and Wang, M.</p>
-<p><em>Journal of Geophysical Research: Atmospheres</em> — Under revision.</p>
-</div>
-
-<h3>Manuscripts in Preparation</h3>
-<div class="publication">
-<strong>Predicting Polar Vortex Geometry: Windows of Opportunity in Subseasonal Forecasts.</strong>
-<p>Chandra, V., Overland, J. E., and Wang, M.</p>
-<p>Target journal: <em>Geophysical Research Letters</em>. Manuscript in preparation.</p>
+<p>
+<em>International Archives of the Photogrammetry,
+Remote Sensing and Spatial Information Sciences</em>,
+XL-8, 1437–1442.
+<a href="https://doi.org/10.5194/isprsarchives-XL-8-1437-2014"
+target="_blank" rel="noopener">Read paper</a>
+</p>
 </div>
 </section>
 
@@ -355,83 +589,68 @@ and high-latitude influences on global weather and climate.
 <h2>International Scientific Assessments</h2>
 
 <div class="entry">
-<h3>NOAA Arctic Report Card 2026</h3>
-<p>Ballinger, T. J., Crawford, A., Serreze, M. C., Chandra, V., et al.</p>
-<p><strong>Surface Air Temperature.</strong> Arctic Report Card 2026.</p>
-<p><a href="https://doi.org/10.5281/zenodo.25532739" target="_blank" rel="noopener">Read assessment</a></p>
+<h3>NOAA Arctic Report Card</h3>
+<p>
+Ballinger, T. J., Crawford, A., Serreze, M. C.,
+Chandra, V., et al. (2026).
+</p>
+<p>
+<strong>Surface Air Temperature.</strong>
+<em>Arctic Report Card 2026.</em>
+</p>
+<p>
+<a href="https://doi.org/10.5281/zenodo.25532739"
+target="_blank" rel="noopener">Read assessment</a>
+</p>
 </div>
 
 <div class="entry">
 <h3>Arctic Monitoring and Assessment Programme (AMAP)</h3>
-<p>Contributor to Chapter 13, <strong>Persistent Weather Patterns</strong>.</p>
-<p class="meta">Assessment contribution — Accepted.</p>
+<p>
+Contributor to Chapter 13:
+<strong>Persistent Weather Patterns.</strong>
+</p>
+<p class="pub-meta">Assessment contribution — Accepted.</p>
+<p>
+<a href="https://www.amap.no/"
+target="_blank" rel="noopener">AMAP website</a>
+</p>
 </div>
 </section>
 
-<section id="awards">
-<h2>Honors &amp; Awards</h2>
-<ul class="compact-list">
-<li>NOAA PMEL Peer-to-Peer Recognition Award</li>
-<li>CICOES Professional Development Award</li>
-<li>British Antarctic Survey Travel Fellowship Award</li>
-<li>NERSC Norway Travel Fellowship Award</li>
-<li>Honored by the Ambassador of Norway to India</li>
-<li>NERC UK Fellowship</li>
-</ul>
-</section>
+<section id="models">
+<h2>Climate Modeling &amp; Research Tools</h2>
+<p>
+My research combines coupled Earth system models,
+atmospheric simulations, observational datasets,
+reanalysis products, and numerical experiments
+to study climate variability and predictability.
+</p>
 
-<section id="presentations">
-<h2>Invited Talks &amp; Conference Presentations</h2>
+<div class="model-links">
+<a href="https://www.cesm.ucar.edu/"
+target="_blank" rel="noopener">
+NCAR CESM
+</a>
 
-<h3>Invited Talks</h3>
-<ul class="compact-list">
-<li>NOAA Pacific Marine Environmental Laboratory, Seattle, USA</li>
-<li>Centre for Atmospheric Sciences, IIT Delhi, India</li>
-<li>National Centre for Polar and Ocean Research, Goa, India</li>
-<li>British Antarctic Survey, Cambridge, UK</li>
-<li>Universiti Malaya, Kuala Lumpur, Malaysia</li>
-</ul>
+<a href="https://mitgcm.readthedocs.io/"
+target="_blank" rel="noopener">
+MITgcm
+</a>
 
-<h3>Conference Presentations</h3>
-<ul class="compact-list">
-<li>American Geophysical Union (AGU) Fall Meeting</li>
-<li>European Geosciences Union (EGU) General Assembly</li>
-<li>Arctic Science Summit Week (ASSW)</li>
-<li>International conferences on climate dynamics, atmospheric sciences, and polar climate</li>
-</ul>
-</section>
-
-<section id="service">
-<h2>Teaching &amp; Professional Service</h2>
-
-<h3>Teaching</h3>
-<p>Teaching Assistant — Centre for Atmospheric Sciences, IIT Delhi.</p>
-<ul class="compact-list">
-<li>Dynamics of the Atmosphere</li>
-<li>Tropical Weather and Climate</li>
-<li>Introduction to Weather, Climate and Air Pollution</li>
-<li>Advanced Data Analysis for Weather and Climate</li>
-<li>Computing Server Laboratory</li>
-</ul>
-
-<h3>Peer Review</h3>
-<p>Reviewer for <em>International Journal of Climatology</em>, <em>Communications Earth &amp; Environment</em>, <em>Earth's Future</em>, <em>Advances in Atmospheric Sciences</em>, <em>Climate Dynamics</em>, and <em>Journal of Climate</em>.</p>
-
-<h3>Professional Memberships</h3>
-<p>American Meteorological Society (AMS) and American Geophysical Union (AGU).</p>
-
-<h3>Computational Skills</h3>
-<p><strong>Climate modeling:</strong> NCAR CESM, MITgcm.</p>
-<p><strong>Programming:</strong> MATLAB, Python, Fortran, R, C.</p>
-<p><strong>Scientific analysis:</strong> CDO, NCO, NCL.</p>
+<a href="https://www.ecmwf.int/en/forecasts/dataset/ecmwf-reanalysis-v5"
+target="_blank" rel="noopener">
+ERA5 Reanalysis
+</a>
+</div>
 </section>
 
 <section id="cv">
 <h2>Curriculum Vitae</h2>
 <p>
-An overview of my academic qualifications, research experience,
-publications, scientific assessments, teaching, and professional
-activities is provided on this website.
+My academic background, research experience, peer-reviewed
+publications, and scientific assessment contributions
+are summarized on this website.
 </p>
 </section>
 
@@ -443,19 +662,23 @@ Postdoctoral Scholar<br>
 University of Washington / NOAA PMEL<br>
 Seattle, Washington, USA
 </p>
-<p><strong>Email:</strong>
+<p>
+<strong>Email:</strong>
 <a href="mailto:varunesh@uw.edu">varunesh@uw.edu</a>
 </p>
-<p><a href="https://github.com/varuneshchandra" target="_blank" rel="noopener">GitHub Profile</a></p>
+<p>
+<a href="https://github.com/varuneshchandra"
+target="_blank" rel="noopener">GitHub Profile</a>
+</p>
 </section>
 
 </main>
-
 <footer>© 2026 Varunesh Chandra</footer>
 
 <script>
 const menuButton=document.getElementById("menuButton");
 const siteMenu=document.getElementById("siteMenu");
+
 menuButton.onclick=()=>{
  const open=siteMenu.classList.toggle("open");
  menuButton.setAttribute("aria-expanded",String(open));
@@ -467,17 +690,19 @@ siteMenu.querySelectorAll("a").forEach(a=>{
  };
 });
 
-/* Interactive illustrative Northern Hemisphere wind globe.
-   Synthetic wind field; not ERA5 or observed data. */
+/* Self-contained illustrative atmospheric globe.
+   The wind field is synthetic, not observed ERA5 data. */
 
 const canvas=document.getElementById("globe");
 const panel=document.getElementById("globePanel");
 const ctx=canvas.getContext("2d",{alpha:false});
 const RAD=Math.PI/180,TAU=Math.PI*2;
+
 let W=600,H=600,cx=300,cy=300,radius=260;
 let longitude=0,tilt=0,zoom=1;
 let running=true,dragging=false,previousX=0,previousY=0;
 let lastTime=0,coastlines=[];
+
 const particles=[];
 const COUNT=2600;
 const palette=[
@@ -500,6 +725,7 @@ function resize(){
  radius=Math.min(W,H)*0.445;
  for(const p of particles)p.trail=[];
 }
+
 new ResizeObserver(resize).observe(panel);
 resize();
 
@@ -509,10 +735,12 @@ function project(lat,lon){
  const sx=Math.sin(a)*Math.cos(b);
  const sy=Math.sin(a)*Math.sin(b);
  const sz=Math.cos(a);
+
  const y=sy*Math.cos(tilt)-sz*Math.sin(tilt);
  const z=sy*Math.sin(tilt)+sz*Math.cos(tilt);
+
  if(z<0)return null;
- return {
+ return{
   x:cx+radius*zoom*sx,
   y:cy-radius*zoom*y
  };
@@ -520,7 +748,8 @@ function project(lat,lon){
 
 function waveLatitude(lon){
  const a=lon*RAD;
- return 53+13*Math.sin(2*a+0.6)+6*Math.sin(3*a-0.8);
+ return 53+13*Math.sin(2*a+0.6)+
+ 6*Math.sin(3*a-0.8);
 }
 
 function wind(lat,lon){
@@ -528,23 +757,29 @@ function wind(lat,lon){
  const distance=(lat-waveLatitude(lon))/19;
  const strength=Math.exp(-(distance*distance));
  const speed=0.12+1.9*strength;
- const dWave=26*Math.cos(2*a+0.6)+18*Math.cos(3*a-0.8);
- return {u:speed,v:speed*dWave/120};
+ const dWave=26*Math.cos(2*a+0.6)+
+ 18*Math.cos(3*a-0.8);
+ return{u:speed,v:speed*dWave/120};
 }
 
 function windColor(lat,lon){
  const distance=(lat-waveLatitude(lon))/23;
  const strength=Math.exp(-(distance*distance));
- const wave=0.5+0.5*Math.sin(lon*RAD*3+lat*0.09);
+ const wave=0.5+0.5*Math.sin(
+  lon*RAD*3+lat*0.09
+ );
  const index=Math.max(0,Math.min(
   palette.length-1,
-  Math.floor((strength*0.68+wave*0.32)*(palette.length-0.001))
+  Math.floor(
+   (strength*0.68+wave*0.32)*
+   (palette.length-0.001)
+  )
  ));
  return palette[index];
 }
 
 function newParticle(){
- return {
+ return{
   lat:8+Math.random()*79,
   lon:Math.random()*360,
   age:Math.random()*150,
@@ -552,36 +787,56 @@ function newParticle(){
   trail:[]
  };
 }
+
 function resetParticle(p){
  Object.assign(p,newParticle());
 }
-for(let i=0;i<COUNT;i++)particles.push(newParticle());
+
+for(let i=0;i<COUNT;i++){
+ particles.push(newParticle());
+}
 
 function advance(p,dt){
  const f=wind(p.lat,p.lon);
  const old=project(p.lat,p.lon);
+
  p.lon=(p.lon+f.u*dt*0.5+360)%360;
- p.lat=Math.max(3,Math.min(89,p.lat+f.v*dt*0.12));
+ p.lat=Math.max(
+  3,Math.min(89,p.lat+f.v*dt*0.12)
+ );
  p.age+=dt;
+
  const next=project(p.lat,p.lon);
- if(old&&next&&Math.hypot(next.x-old.x,next.y-old.y)<radius*0.15){
+
+ if(old&&next&&
+ Math.hypot(next.x-old.x,next.y-old.y)<radius*0.15){
   p.trail.push(next);
   if(p.trail.length>22)p.trail.shift();
- }else p.trail=[];
+ }else{
+  p.trail=[];
+ }
+
  if(p.age>p.life)resetParticle(p);
 }
 
 function tracePath(path,coast){
  let started=false;
  ctx.beginPath();
+
  for(const [lon,lat] of path){
   const p=project(lat,lon);
-  if(!p){started=false;continue;}
+  if(!p){
+   started=false;
+   continue;
+  }
   if(!started){
    ctx.moveTo(p.x,p.y);
    started=true;
-  }else ctx.lineTo(p.x,p.y);
+  }else{
+   ctx.lineTo(p.x,p.y);
+  }
  }
+
  ctx.strokeStyle=coast?
   "rgba(235,242,255,0.78)":
   "rgba(130,160,205,0.12)";
@@ -591,20 +846,27 @@ function tracePath(path,coast){
 
 async function loadCoastlines(){
  try{
-  const url="https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_coastline.geojson";
+  const url=
+  "https://raw.githubusercontent.com/nvkelso/"+
+  "natural-earth-vector/master/geojson/"+
+  "ne_110m_coastline.geojson";
+
   const response=await fetch(url);
   if(!response.ok)throw new Error("HTTP "+response.status);
   const data=await response.json();
+
   for(const feature of data.features){
    const g=feature.geometry;
    if(!g)continue;
+
    const paths=g.type==="MultiLineString"?
     g.coordinates:
     g.type==="LineString"?[g.coordinates]:[];
+
    coastlines.push(...paths);
   }
  }catch(error){
-  console.warn("Coastline data unavailable:",error);
+  console.warn("Coastlines unavailable:",error);
  }
 }
 loadCoastlines();
@@ -612,10 +874,12 @@ loadCoastlines();
 function render(){
  ctx.fillStyle="#02030a";
  ctx.fillRect(0,0,W,H);
+
  const r=radius*zoom;
  const gradient=ctx.createRadialGradient(
   cx-r*0.25,cy-r*0.25,r*0.08,cx,cy,r
  );
+
  gradient.addColorStop(0,"#11284c");
  gradient.addColorStop(0.65,"#07162d");
  gradient.addColorStop(1,"#020712");
@@ -631,29 +895,45 @@ function render(){
  ctx.clip();
 
  for(let lat=0;lat<=80;lat+=20){
-  tracePath(Array.from({length:181},(_,i)=>[i*2,lat]),false);
+  tracePath(
+   Array.from({length:181},(_,i)=>[i*2,lat]),
+   false
+  );
  }
+
  for(let lon=0;lon<360;lon+=30){
-  tracePath(Array.from({length:91},(_,i)=>[lon,i]),false);
+  tracePath(
+   Array.from({length:91},(_,i)=>[lon,i]),
+   false
+  );
  }
 
  ctx.lineCap="round";
  ctx.lineJoin="round";
+
  for(const p of particles){
   if(p.trail.length<2)continue;
+
   ctx.beginPath();
   ctx.moveTo(p.trail[0].x,p.trail[0].y);
+
   for(let j=1;j<p.trail.length;j++){
    ctx.lineTo(p.trail[j].x,p.trail[j].y);
   }
+
   ctx.strokeStyle=windColor(p.lat,p.lon);
-  ctx.globalAlpha=0.42+0.4*Math.min(1,p.trail.length/15);
+  ctx.globalAlpha=
+   0.42+0.4*Math.min(1,p.trail.length/15);
   ctx.lineWidth=0.65;
   ctx.stroke();
  }
+
  ctx.globalAlpha=1;
 
- for(const path of coastlines)tracePath(path,true);
+ for(const path of coastlines){
+  tracePath(path,true);
+ }
+
  ctx.restore();
 
  ctx.beginPath();
@@ -665,11 +945,16 @@ function render(){
 
 function animate(timestamp){
  requestAnimationFrame(animate);
- const dt=lastTime?Math.min((timestamp-lastTime)/16.67,2):1;
+
+ const dt=lastTime?
+  Math.min((timestamp-lastTime)/16.67,2):1;
+
  lastTime=timestamp;
+
  if(running&&!dragging){
   for(const p of particles)advance(p,dt);
  }
+
  render();
 }
 requestAnimationFrame(animate);
@@ -680,32 +965,49 @@ canvas.addEventListener("pointerdown",e=>{
  previousY=e.clientY;
  canvas.setPointerCapture(e.pointerId);
 });
+
 canvas.addEventListener("pointermove",e=>{
  if(!dragging)return;
+
  const dx=e.clientX-previousX;
  const dy=e.clientY-previousY;
+
  longitude+=dx*0.28;
- tilt=Math.max(-0.35,Math.min(0.35,tilt+dy*0.002));
+ tilt=Math.max(
+  -0.35,
+  Math.min(0.35,tilt+dy*0.002)
+ );
+
  previousX=e.clientX;
  previousY=e.clientY;
+
  for(const p of particles)p.trail=[];
 });
+
 function endDrag(){dragging=false}
 canvas.addEventListener("pointerup",endDrag);
 canvas.addEventListener("pointercancel",endDrag);
 canvas.addEventListener("lostpointercapture",endDrag);
+
 canvas.addEventListener("wheel",e=>{
  e.preventDefault();
- zoom=Math.max(0.75,Math.min(1.2,zoom-e.deltaY*0.0005));
+ zoom=Math.max(
+  0.75,
+  Math.min(1.2,zoom-e.deltaY*0.0005)
+ );
  for(const p of particles)p.trail=[];
 },{passive:false});
 
 document.getElementById("pauseButton").onclick=()=>{
  running=!running;
- document.getElementById("pauseButton").textContent=running?"Pause":"Resume";
+ document.getElementById("pauseButton").textContent=
+  running?"Pause":"Resume";
 };
+
 document.getElementById("resetButton").onclick=()=>{
- longitude=0;tilt=0;zoom=1;
+ longitude=0;
+ tilt=0;
+ zoom=1;
  for(const p of particles)resetParticle(p);
 };
 </script>
