@@ -25,7 +25,7 @@ const globe=new THREE.Group();scene.add(globe);globe.rotation.x=-.24;globe.rotat
 const R=1.23;globe.add(new THREE.Mesh(new THREE.SphereGeometry(R,64,48),new THREE.MeshBasicMaterial({color:0x07152a})));
 function polarPoint(lat,lon,r=R+.008){const theta=(90-lat)*Math.PI/180,phi=lon*Math.PI/180;return new THREE.Vector3(r*Math.sin(theta)*Math.cos(phi),r*Math.sin(theta)*Math.sin(phi),r*Math.cos(theta));}
 const palette=['#1843a0','#087c9c','#23bb70','#b7d751','#e99c54','#ed6670','#d97fdb','#c8a5f3'];
-function colorAt(lat,lon){const jet=Math.exp(-((lat-49-11*Math.sin(2*lon*Math.PI/180+.7)) /17)**2);const wave=.5+.5*Math.sin(3*lon*Math.PI/180+lat*.075);return new THREE.Color(palette[Math.max(0,Math.min(7,Math.floor((jet*.68+wave*.32)*7.99)))]);}
+function colorAt(lat,lon){const jet=Math.exp(-(((lat-49-11*Math.sin(2*lon*Math.PI/180+.7))/17)**2));const wave=.5+.5*Math.sin(3*lon*Math.PI/180+lat*.075);return new THREE.Color(palette[Math.max(0,Math.min(7,Math.floor((jet*.68+wave*.32)*7.99)))]);}
 // Fine animated streaks following a stylized, wave-modulated circumpolar flow.
 const count=1450,segments=13,positions=new Float32Array(count*segments*2*3),colors=new Float32Array(count*segments*2*3);let seeds=[];
 for(let i=0;i<count;i++)seeds.push({lat:17+Math.random()*66,lon:Math.random()*360,phase:Math.random()*360,length:4+Math.random()*12});
