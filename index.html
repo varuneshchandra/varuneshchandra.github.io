@@ -7,301 +7,536 @@
 <title>Varunesh Chandra | Atmospheric & Climate Scientist</title>
 
 <style>
-:root {
-  --navy: #102c46;
-  --blue: #17669a;
-  --ink: #243449;
+* {
+  box-sizing: border-box;
 }
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
   font-family: Arial, Helvetica, sans-serif;
-  color: var(--ink);
-  background: #f7f9fc;
-  line-height: 1.7;
+  background: white;
+  color: #111;
+  line-height: 1.5;
 }
-header {
-  background: var(--navy);
-  color: white;
-  padding: 18px 7%;
-}
-nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-nav a {
-  color: white;
-  text-decoration: none;
-  margin-left: 17px;
-  font-size: 14px;
-}
-nav a:hover { color: #8cd3f4; }
-.hero {
-  background: linear-gradient(120deg,#102c46,#28618a);
-  color: white;
-  padding: 55px 7% 65px;
-}
-.hero-inner {
-  max-width: 1200px;
-  margin: auto;
-  display: grid;
-  grid-template-columns: 1fr 1.1fr;
-  align-items: center;
-  gap: 35px;
-}
-.hero h1 {
-  font-size: clamp(34px,4vw,54px);
-  margin: 0;
-  line-height: 1.2;
-}
-.hero h3 { font-weight: 400; margin: 15px 0; }
-.hero p { max-width: 550px; }
 
-.globe-panel {
+/* Navigation */
+
+.site-header {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 20;
+  padding: 18px 25px;
+}
+
+.menu-button {
+  background: transparent;
+  border: none;
+  font-size: 36px;
+  color: #555;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.menu {
+  display: none;
+  position: absolute;
+  right: 20px;
+  top: 65px;
+  width: 210px;
+  background: white;
+  box-shadow: 0 5px 25px #0002;
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.menu.open {
+  display: block;
+}
+
+.menu a {
+  display: block;
+  padding: 10px 15px;
+  color: #222;
+  text-decoration: none;
+}
+
+.menu a:hover {
+  background: #f1f4f7;
+}
+
+/* Homepage */
+
+.home {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 40% 60%;
+  align-items: center;
+}
+
+/* Globe on the left */
+
+.globe-side {
+  width: 100%;
+  height: min(88vh, 850px);
+  background: #02030a;
   position: relative;
   overflow: hidden;
-  background: #02030a;
-  border-radius: 22px;
-  aspect-ratio: 1 / 1;
-  box-shadow: 0 15px 45px #0005;
-  touch-action: none;
 }
-.globe-panel canvas {
-  display: block;
+
+#globe {
   width: 100%;
   height: 100%;
+  display: block;
   cursor: grab;
+  touch-action: none;
 }
-.globe-panel canvas:active { cursor: grabbing; }
-.globe-caption {
+
+#globe:active {
+  cursor: grabbing;
+}
+
+.globe-note {
   position: absolute;
-  bottom: 13px;
-  left: 17px;
-  right: 17px;
-  color: #d5e6f2;
+  bottom: 12px;
+  left: 15px;
+  right: 15px;
+  color: #ddd;
+  background: #02030aaa;
+  padding: 7px;
   font-size: 11px;
+  text-align: center;
   pointer-events: none;
-  background: #02030acc;
-  padding: 6px 9px;
-  border-radius: 5px;
 }
+
 .globe-error {
+  display: none;
   position: absolute;
   inset: 0;
-  display: none;
   align-items: center;
   justify-content: center;
-  padding: 30px;
-  color: #ffcccc;
+  padding: 25px;
   text-align: center;
+  color: #fff;
   background: #02030a;
-  font-size: 14px;
 }
-.globe-toolbar {
-  display: flex;
-  gap: 9px;
-  flex-wrap: wrap;
-  margin-top: 12px;
-}
-.globe-toolbar button {
-  border: 1px solid #a4d5f1;
-  background: #ffffff14;
-  color: white;
-  border-radius: 6px;
-  padding: 8px 12px;
-  cursor: pointer;
-}
-.globe-toolbar button:hover { background: #ffffff30; }
 
-main { max-width: 1100px; margin: auto; }
-section { padding: 55px 24px; }
-h2 { color: #174c75; }
-.cards {
+/* Academic information on the right */
+
+.profile-side {
+  text-align: center;
+  padding: 70px 45px 35px;
+}
+
+.profile-side h1 {
+  font-size: clamp(40px, 5vw, 78px);
+  font-weight: 400;
+  line-height: 1.12;
+  margin: 0 0 20px;
+}
+
+.profile-side h2 {
+  font-size: clamp(20px, 2.3vw, 32px);
+  font-weight: 400;
+  margin: 10px 0;
+  color: #111;
+}
+
+.profile-side p {
+  font-size: clamp(16px, 1.5vw, 22px);
+  margin: 10px 0;
+}
+
+.profile-photo {
+  display: block;
+  width: min(350px, 85%);
+  height: 350px;
+  object-fit: cover;
+  object-position: center 43%;
+  margin: 25px auto 15px;
+}
+
+.profile-description {
+  max-width: 680px;
+  margin: 20px auto;
+  font-size: 15px !important;
+}
+
+.profile-links {
+  margin-top: 20px;
+}
+
+.profile-links a {
+  color: #111;
+  text-decoration: none;
+  margin: 0 12px;
+  font-size: 17px;
+}
+
+.profile-links a:hover {
+  color: #17669a;
+  text-decoration: underline;
+}
+
+/* Lower sections */
+
+main {
+  max-width: 1100px;
+  margin: auto;
+}
+
+section {
+  padding: 65px 25px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+section h2 {
+  font-size: 32px;
+  font-weight: 400;
+  margin-top: 0;
+}
+
+section p {
+  font-size: 17px;
+}
+
+.research-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
-  gap: 20px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
 }
-.card {
-  background: white;
-  padding: 24px;
-  border-radius: 10px;
-  box-shadow: 0 3px 12px #00000012;
+
+.research-card {
+  padding: 25px;
+  background: #f7f9fc;
+  border-radius: 8px;
 }
-a { color: var(--blue); }
-.pub {
-  padding: 15px 0;
-  border-bottom: 1px solid #d9e1e9;
+
+.research-card h3 {
+  margin-top: 0;
 }
-.small { color: #62758b; font-size: 14px; }
+
+.publication {
+  padding: 18px 0;
+  border-bottom: 1px solid #ddd;
+}
+
+a {
+  color: #17669a;
+}
+
 footer {
   text-align: center;
-  background: var(--navy);
-  color: white;
-  padding: 25px;
+  padding: 30px;
+  background: #f7f9fc;
+  font-size: 14px;
 }
-@media (max-width: 800px) {
-  .hero-inner { grid-template-columns: 1fr; }
-  .globe-panel {
-    max-width: 600px;
-    width: 100%;
-    margin: auto;
+
+/* Mobile layout */
+
+@media (max-width: 850px) {
+  .home {
+    display: flex;
+    flex-direction: column;
   }
-  .hero { padding: 45px 6%; }
-  nav a { margin-left: 9px; }
+
+  .globe-side {
+    width: 100%;
+    height: min(90vw, 500px);
+    margin-top: 65px;
+  }
+
+  .profile-side {
+    width: 100%;
+    padding: 35px 20px;
+  }
+
+  .profile-side h1 {
+    font-size: 44px;
+  }
+
+  .profile-photo {
+    height: 300px;
+    width: min(300px, 85%);
+  }
+
+  .research-grid {
+    grid-template-columns: 1fr;
+  }
 }
 </style>
 </head>
 
 <body>
-<header>
-  <nav>
-    <strong>Varunesh Chandra</strong>
-    <div>
-      <a href="#about">About</a>
-      <a href="#research">Research</a>
-      <a href="#publications">Publications</a>
-      <a href="#cv">CV</a>
-      <a href="#contact">Contact</a>
-    </div>
+
+<header class="site-header">
+  <button
+    class="menu-button"
+    id="menuButton"
+    aria-label="Open navigation"
+    aria-expanded="false"
+    aria-controls="siteMenu"
+  >☰</button>
+
+  <nav class="menu" id="siteMenu">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#research">Research</a>
+    <a href="#publications">Publications</a>
+    <a href="#cv">CV</a>
+    <a href="#contact">Contact</a>
   </nav>
 </header>
 
-<div class="hero">
-  <div class="hero-inner">
-    <div>
-      <h1>Dr. Varunesh Chandra</h1>
-      <h3>Atmospheric & Climate Scientist</h3>
-      <p>
-        Postdoctoral Scholar | University of Washington
-        &amp; NOAA Pacific Marine Environmental Laboratory
-      </p>
-      <p>
-        Understanding polar climate variability,
-        atmospheric circulation, and weather extremes.
-      </p>
-      <p>
-        Explore the Northern Hemisphere atmospheric
-        circulation visualization.
-      </p>
+<div class="home" id="home">
+
+  <!-- Interactive atmospheric globe -->
+  <div class="globe-side" id="globePanel">
+    <canvas id="globe"></canvas>
+
+    <div class="globe-error" id="globeError"></div>
+
+    <div class="globe-note">
+      Interactive Northern Hemisphere atmospheric circulation
+      · Illustrative synthetic winds, not ERA5 data
+      · Drag to rotate
+    </div>
+  </div>
+
+  <!-- Academic profile -->
+  <div class="profile-side">
+
+    <h1>Varunesh Chandra</h1>
+
+    <h2>Atmospheric &amp; Climate Scientist</h2>
+
+    <p>
+      Postdoctoral Scholar at the University of Washington
+    </p>
+
+    <p>
+      NOAA Pacific Marine Environmental Laboratory
+    </p>
+
+    <p>
+      Seattle, Washington, USA
+    </p>
+
+    <img
+      src="profile.webp"
+      class="profile-photo"
+      alt="Varunesh Chandra at the Golden Gate Bridge"
+    >
+
+    <p class="profile-description">
+      My research focuses on polar climate dynamics,
+      Arctic–midlatitude interactions, atmospheric blocking,
+      polar vortex variability, and extreme winter weather.
+    </p>
+
+    <div class="profile-links">
+      <a href="https://github.com/varuneshchandra"
+         target="_blank" rel="noopener">
+        GitHub
+      </a>
+
+      <a href="#publications">
+        Publications
+      </a>
+
+      <a href="#contact">
+        Contact
+      </a>
     </div>
 
-    <div>
-      <div class="globe-panel" id="globe-panel">
-        <canvas id="globe"
-          aria-label="Interactive Northern Hemisphere atmospheric circulation globe">
-        </canvas>
-        <div class="globe-error" id="globe-error"></div>
-        <div class="globe-caption">
-          Illustrative atmospheric winds · synthetic field,
-          not ERA5 observations · drag to rotate, scroll to zoom
-        </div>
-      </div>
-      <div class="globe-toolbar">
-        <button id="toggle" type="button">Pause animation</button>
-        <button id="reset" type="button">Reset view</button>
-      </div>
-    </div>
   </div>
 </div>
 
 <main>
-  <section id="about">
-    <h2>About Me</h2>
-    <p>
-      I am a postdoctoral researcher working on
-      Arctic–midlatitude climate linkages, atmospheric
-      blocking, polar vortex dynamics, and the influence
-      of high-latitude processes on regional climate.
-    </p>
-  </section>
 
-  <section id="research">
-    <h2>Research Interests</h2>
-    <div class="cards">
-      <div class="card">
-        <h3>Polar Vortex Dynamics</h3>
-        <p>Planetary wave structure, stratospheric circulation,
-        and winter weather extremes.</p>
-      </div>
-      <div class="card">
-        <h3>Atmospheric Blocking</h3>
-        <p>Alaskan and Greenland blocking and their
-        connections to North American cold events.</p>
-      </div>
-      <div class="card">
-        <h3>Polar–Tropical Linkages</h3>
-        <p>Arctic and Antarctic sea ice variability
-        and its influence on tropical monsoons.</p>
-      </div>
-      <div class="card">
-        <h3>Climate Modeling</h3>
-        <p>Reanalysis, coupled climate models,
-        and large-ensemble experiments.</p>
-      </div>
+<section id="about">
+  <h2>About Me</h2>
+
+  <p>
+    I am a Postdoctoral Scholar at the University of Washington,
+    working with NOAA's Pacific Marine Environmental Laboratory.
+    My research investigates how polar atmospheric and oceanic
+    processes influence midlatitude circulation, regional
+    climate variability, and extreme weather.
+  </p>
+
+  <p>
+    I received my Ph.D. in Atmospheric Sciences from the
+    Indian Institute of Technology Delhi.
+  </p>
+</section>
+
+<section id="research">
+  <h2>Research Interests</h2>
+
+  <div class="research-grid">
+
+    <div class="research-card">
+      <h3>Polar Vortex Dynamics</h3>
+      <p>
+        Planetary wave structure, lower-stratospheric
+        polar vortex geometry, and connections
+        to winter weather extremes.
+      </p>
     </div>
-  </section>
 
-  <section id="publications">
-    <h2>Selected Publications</h2>
-    <div class="pub">
+    <div class="research-card">
+      <h3>Atmospheric Blocking</h3>
+      <p>
+        Alaskan and Greenland blocking, large-scale
+        circulation anomalies, and North American
+        cold-air outbreaks.
+      </p>
+    </div>
+
+    <div class="research-card">
+      <h3>Polar–Tropical Teleconnections</h3>
+      <p>
+        Arctic and Antarctic sea ice variability,
+        tropical atmospheric circulation,
+        and monsoon variability.
+      </p>
+    </div>
+
+    <div class="research-card">
+      <h3>Climate Modeling</h3>
+      <p>
+        ERA5 reanalysis, coupled climate models,
+        subseasonal prediction, and large-ensemble
+        climate experiments.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<section id="publications">
+  <h2>Selected Publications</h2>
+
+  <div class="publication">
+    <strong>
       Regional structure of the polar vortex via planetary
       wave phase diagnostics and its link to cold air outbreaks.
-      <a href="https://doi.org/10.1038/s41612-026-01418-4"
-         target="_blank" rel="noopener">Read paper</a>
-    </div>
-    <div class="pub">
-      Alaskan Ridge blocking and associated winter cold
-      conditions over North America.
-      <a href="https://doi.org/10.1002/joc.70374"
-         target="_blank" rel="noopener">Read paper</a>
-    </div>
-    <p>More publications will be added soon.</p>
-  </section>
-
-  <section id="cv">
-    <h2>Curriculum Vitae</h2>
-    <p><strong>Postdoctoral Scholar</strong> —
-      University of Washington / NOAA PMEL</p>
-    <p><strong>Ph.D. in Atmospheric Sciences</strong> —
-      Indian Institute of Technology Delhi</p>
-    <p class="small">
-      A detailed CV may be added in the future.
-      No downloadable CV is currently provided.
-    </p>
-  </section>
-
-  <section id="contact">
-    <h2>Contact &amp; Academic Profiles</h2>
-    <p>University of Washington | Seattle, USA</p>
+    </strong>
     <p>
-      <a href="https://github.com/varuneshchandra"
-         target="_blank" rel="noopener">GitHub Profile</a>
+      npj Climate and Atmospheric Science (2026).
+      <a href="https://doi.org/10.1038/s41612-026-01418-4"
+         target="_blank" rel="noopener">
+        Read paper
+      </a>
     </p>
-  </section>
+  </div>
+
+  <div class="publication">
+    <strong>
+      Alaskan Ridge blocking and associated winter
+      cold conditions over North America.
+    </strong>
+    <p>
+      International Journal of Climatology (2026).
+      <a href="https://doi.org/10.1002/joc.70374"
+         target="_blank" rel="noopener">
+        Read paper
+      </a>
+    </p>
+  </div>
+
+  <div class="publication">
+    <strong>
+      Beyond a Weak Vortex: Lower-Stratospheric
+      Polar Vortex Phase-Based Diagnostics.
+    </strong>
+    <p>
+      npj Climate and Atmospheric Science (2026).
+      <a href="https://doi.org/10.1038/s41612-026-01594-3"
+         target="_blank" rel="noopener">
+        Read paper
+      </a>
+    </p>
+  </div>
+
+</section>
+
+<section id="cv">
+  <h2>Curriculum Vitae</h2>
+
+  <p>
+    <strong>Postdoctoral Scholar</strong><br>
+    University of Washington / NOAA PMEL
+  </p>
+
+  <p>
+    <strong>Ph.D. in Atmospheric Sciences</strong><br>
+    Indian Institute of Technology Delhi
+  </p>
+
+  <p>
+    Research experience includes atmospheric dynamics,
+    polar climate variability, climate modeling,
+    and climate teleconnections.
+  </p>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+
+  <p>
+    University of Washington<br>
+    Seattle, Washington, USA
+  </p>
+
+  <p>
+    <a href="https://github.com/varuneshchandra"
+       target="_blank" rel="noopener">
+      GitHub Profile
+    </a>
+  </p>
+</section>
+
 </main>
 
-<footer>© 2026 Varunesh Chandra</footer>
+<footer>
+  © 2026 Varunesh Chandra
+</footer>
+
+<script>
+const menuButton = document.getElementById("menuButton");
+const siteMenu = document.getElementById("siteMenu");
+
+menuButton.addEventListener("click", () => {
+  const open = siteMenu.classList.toggle("open");
+  menuButton.setAttribute("aria-expanded", String(open));
+});
+
+siteMenu.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    siteMenu.classList.remove("open");
+    menuButton.setAttribute("aria-expanded", "false");
+  });
+});
+</script>
 
 <script type="module">
 const canvas = document.getElementById("globe");
-const panel = document.getElementById("globe-panel");
-const errorBox = document.getElementById("globe-error");
-const toggleButton = document.getElementById("toggle");
-const resetButton = document.getElementById("reset");
+const panel = document.getElementById("globePanel");
+const errorBox = document.getElementById("globeError");
 
 function showError(message) {
   errorBox.style.display = "flex";
-  errorBox.textContent = "Globe could not load: " + message;
-  console.error("Globe error:", message);
-  toggleButton.disabled = true;
-  resetButton.disabled = true;
+  errorBox.textContent = "Globe unavailable: " + message;
+  console.error(message);
 }
 
-async function startGlobe() {
+async function initializeGlobe() {
   let THREE;
 
   try {
@@ -309,44 +544,47 @@ async function startGlobe() {
       "https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js"
     );
   } catch (error) {
-    showError("Three.js library could not be downloaded. " + error.message);
+    showError("Unable to load Three.js: " + error.message);
     return;
   }
 
   try {
     const renderer = new THREE.WebGLRenderer({
-      canvas: canvas,
+      canvas,
       antialias: true,
-      alpha: false,
-      powerPreference: "default"
+      alpha: false
     });
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.setClearColor(0x02030a, 1);
+    renderer.setPixelRatio(
+      Math.min(window.devicePixelRatio || 1, 2)
+    );
+    renderer.setClearColor(0x02030a);
 
     const scene = new THREE.Scene();
 
     const camera = new THREE.PerspectiveCamera(
-      38, 1, 0.1, 100
+      40, 1, 0.1, 100
     );
-    camera.position.set(0, 0, 4.1);
+
+    camera.position.set(0, 0, 3.65);
 
     const globe = new THREE.Group();
     scene.add(globe);
 
-    globe.rotation.set(-0.24, 0.28, 0);
+    globe.rotation.set(-0.12, 0.1, 0);
 
     const R = 1.23;
 
-    const sphere = new THREE.Mesh(
-      new THREE.SphereGeometry(R, 64, 48),
-      new THREE.MeshBasicMaterial({
-        color: 0x07152a
-      })
+    globe.add(
+      new THREE.Mesh(
+        new THREE.SphereGeometry(R, 72, 48),
+        new THREE.MeshBasicMaterial({
+          color: 0x071327
+        })
+      )
     );
-    globe.add(sphere);
 
-    function polarPoint(lat, lon, radius = R + 0.008) {
+    function polarPoint(lat, lon, radius = R + 0.012) {
       const theta = (90 - lat) * Math.PI / 180;
       const phi = lon * Math.PI / 180;
 
@@ -358,45 +596,49 @@ async function startGlobe() {
     }
 
     const palette = [
-      "#1843a0", "#087c9c", "#23bb70", "#b7d751",
-      "#e99c54", "#ed6670", "#d97fdb", "#c8a5f3"
+      "#1742a1",
+      "#098da6",
+      "#25c66f",
+      "#b4df47",
+      "#f5a047",
+      "#f36969",
+      "#dd75d7",
+      "#d6a5ff"
     ];
 
     const colorObjects = palette.map(
-      value => new THREE.Color(value)
+      color => new THREE.Color(color)
     );
 
     function colorAt(lat, lon) {
-      const longitudeRadians = lon * Math.PI / 180;
+      const radians = lon * Math.PI / 180;
 
-      const shiftedLatitude =
-        lat - 49 - 11 * Math.sin(2 * longitudeRadians + 0.7);
+      const shifted =
+        (lat - 49 -
+        11 * Math.sin(2 * radians + 0.7)) / 17;
 
-      const normalizedLatitude = shiftedLatitude / 17;
-
-      // Avoid the JavaScript unary-minus/exponentiation syntax error.
-      const jet = Math.exp(
-        -(normalizedLatitude * normalizedLatitude)
-      );
+      const jet = Math.exp(-(shifted * shifted));
 
       const wave = 0.5 + 0.5 * Math.sin(
-        3 * longitudeRadians + lat * 0.075
+        3 * radians + lat * 0.075
       );
 
       const index = Math.max(
         0,
         Math.min(
           7,
-          Math.floor((jet * 0.68 + wave * 0.32) * 7.99)
+          Math.floor(
+            (jet * 0.68 + wave * 0.32) * 7.99
+          )
         )
       );
 
       return colorObjects[index];
     }
 
-    // Animated illustrative atmospheric streamlines.
-    const count = 1450;
-    const segments = 13;
+    // Dense illustrative animated atmospheric winds.
+    const count = 3000;
+    const segments = 14;
     const vertexCount = count * segments * 2;
 
     const positions = new Float32Array(vertexCount * 3);
@@ -406,10 +648,10 @@ async function startGlobe() {
 
     for (let i = 0; i < count; i++) {
       seeds.push({
-        lat: 17 + Math.random() * 66,
+        lat: 12 + Math.random() * 75,
         lon: Math.random() * 360,
         phase: Math.random() * 360,
-        length: 4 + Math.random() * 12
+        length: 5 + Math.random() * 13
       });
     }
 
@@ -430,7 +672,7 @@ async function startGlobe() {
       new THREE.LineBasicMaterial({
         vertexColors: true,
         transparent: true,
-        opacity: 0.75,
+        opacity: 0.92,
         depthWrite: false
       })
     );
@@ -450,19 +692,21 @@ async function startGlobe() {
             time * 2.5 +
             fraction * seed.length;
 
-          const lonRad = lon * Math.PI / 180;
-
           const lat =
             seed.lat +
-            5 * Math.sin(lon * Math.PI / 90 + seed.lat * 0.09) +
+            5 * Math.sin(
+              lon * Math.PI / 90 + seed.lat * 0.09
+            ) +
             3 * Math.sin(lon * Math.PI / 45);
 
-          const p = polarPoint(lat, lon, R + 0.012);
+          const p = polarPoint(
+            lat, lon, R + 0.014
+          );
 
           const q = polarPoint(
             lat + 0.14 * Math.cos(lon * Math.PI / 90),
             lon + seed.length / segments,
-            R + 0.012
+            R + 0.014
           );
 
           const color = colorAt(lat, lon);
@@ -487,13 +731,7 @@ async function startGlobe() {
       geometry.attributes.color.needsUpdate = true;
     }
 
-    // Load geographical coastlines.
-    const coastlineMaterial = new THREE.LineBasicMaterial({
-      color: 0xe4ecff,
-      transparent: true,
-      opacity: 0.8
-    });
-
+    // Geographic coastlines.
     async function loadCoastlines() {
       const url =
         "https://raw.githubusercontent.com/nvkelso/" +
@@ -509,60 +747,61 @@ async function startGlobe() {
 
         const data = await response.json();
 
+        const material = new THREE.LineBasicMaterial({
+          color: 0xe6eaff,
+          transparent: true,
+          opacity: 0.85
+        });
+
         for (const feature of data.features) {
           const shape = feature.geometry;
 
           if (!shape) continue;
 
-          let paths = [];
-
-          if (shape.type === "MultiLineString") {
-            paths = shape.coordinates;
-          } else if (shape.type === "LineString") {
-            paths = [shape.coordinates];
-          } else {
-            continue;
-          }
+          const paths =
+            shape.type === "MultiLineString"
+              ? shape.coordinates
+              : shape.type === "LineString"
+                ? [shape.coordinates]
+                : [];
 
           for (const path of paths) {
             let points = [];
 
-            function addCoastline() {
+            function flush() {
               if (points.length > 1) {
-                const lineGeometry =
-                  new THREE.BufferGeometry().setFromPoints(points);
-
                 globe.add(
-                  new THREE.Line(lineGeometry, coastlineMaterial)
+                  new THREE.Line(
+                    new THREE.BufferGeometry()
+                      .setFromPoints(points),
+                    material
+                  )
                 );
               }
-
               points = [];
             }
 
-            for (const coordinate of path) {
-              const lon = coordinate[0];
-              const lat = coordinate[1];
-
+            for (const [lon, lat] of path) {
               if (lat >= 0) {
-                points.push(polarPoint(lat, lon, R + 0.025));
+                points.push(
+                  polarPoint(lat, lon, R + 0.026)
+                );
               } else {
-                addCoastline();
+                flush();
               }
             }
 
-            addCoastline();
+            flush();
           }
         }
       } catch (error) {
         console.warn(
-          "Coastlines unavailable; globe animation will continue.",
+          "Coastline data unavailable:",
           error
         );
       }
     }
 
-    // Start coastlines asynchronously without blocking animation.
     loadCoastlines();
 
     function resize() {
@@ -576,16 +815,13 @@ async function startGlobe() {
     }
 
     if (typeof ResizeObserver !== "undefined") {
-      const observer = new ResizeObserver(resize);
-      observer.observe(panel);
+      new ResizeObserver(resize).observe(panel);
     } else {
       window.addEventListener("resize", resize);
     }
 
     resize();
 
-    let playing = true;
-    let time = 0;
     let dragging = false;
     let previousX = 0;
     let previousY = 0;
@@ -624,7 +860,7 @@ async function startGlobe() {
         event.preventDefault();
 
         camera.position.z = Math.max(
-          2.9,
+          2.8,
           Math.min(
             7,
             camera.position.z + event.deltaY * 0.003
@@ -634,23 +870,10 @@ async function startGlobe() {
       { passive: false }
     );
 
-    toggleButton.addEventListener("click", () => {
-      playing = !playing;
-
-      toggleButton.textContent = playing
-        ? "Pause animation"
-        : "Resume animation";
-    });
-
-    resetButton.addEventListener("click", () => {
-      globe.rotation.set(-0.24, 0.28, 0);
-      camera.position.set(0, 0, 4.1);
-    });
-
-    // Draw the first frame immediately.
     rebuild(0);
     renderer.render(scene, camera);
 
+    let time = 0;
     let lastFrame = 0;
 
     function animate(timestamp) {
@@ -662,24 +885,22 @@ async function startGlobe() {
 
       lastFrame = timestamp;
 
-      if (playing) {
-        time += elapsed * 0.72;
-        rebuild(time);
-      }
+      time += elapsed * 0.72;
+
+      rebuild(time);
 
       renderer.render(scene, camera);
     }
 
     requestAnimationFrame(animate);
 
-    console.log("Interactive atmospheric globe initialized.");
-
   } catch (error) {
     showError(error.message || String(error));
   }
 }
 
-startGlobe();
+initializeGlobe();
 </script>
+
 </body>
 </html>
